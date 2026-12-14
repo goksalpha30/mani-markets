@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Mani Markets — Crypto Dashboard Concept</title>
+  <style>
+    :root{--bg:#0b0d12;--panel:#121620;--panel2:#171d29;--line:#252d3b;--muted:#8993a5;--text:#f2f5fa;--green:#48d6a0;--red:#ff7185;--blue:#7c9cff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1100px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
+    .brand{font-weight:800;font-size:20px;letter-spacing:-.6px}.brand span{color:var(--green)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+    h1{font-size:clamp(25px,5vw,38px);letter-spacing:-1.2px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+    .search{display:flex;gap:10px;margin-bottom:18px}.search input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--text);outline:none}.search button{background:var(--green);border:0;border-radius:10px;padding:0 18px;font-weight:800;color:#07140f}
+    .token{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:14px;margin-bottom:14px}.coin{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#24352f;color:var(--green);font-weight:900;font-size:18px}.token h2{margin:0;font-size:17px}.token p{margin:2px 0 0;color:var(--muted);font-size:12px}.price{margin-left:auto;text-align:right;font-size:19px;font-weight:800}.positive{color:var(--green);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:7px}.panel{margin-bottom:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:12px}
+    .chart{height:170px;width:100%;display:block}.chart path{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round}.chart .area{fill:url(#fade);stroke:none}
+    .tabs{display:flex;gap:7px}.tabs button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12px}.tabs button.active{color:var(--green);border-color:#326d59}
+    .barrow{display:flex;justify-content:space-between;margin:9px 0 6px;font-size:12px}.bar{height:8px;background:#283140;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:20px}.bar.sell i{background:var(--red)}
+    .footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}
+    @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:18px 13px 36px}.token{padding:13px}.price{font-size:16px}}
+    @media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:18px}.tag{display:none}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand">mani<span>.</span>markets</div><div class="tag">PORTFOLIO CONCEPT · DEMO DATA</div></header>
+    <h1>Market overview</h1>
+    <p class="sub">A simple concept dashboard for exploring token market activity.</p>
+    <form class="search" onsubmit="event.preventDefault();document.getElementById('notice').textContent='Demo only — token search is not connected to a live API.'">
+      <input aria-label="Token address" placeholder="Search token or paste contract address">
+      <button type="submit">Search</button>
+    </form>
+    <p id="notice" class="muted" aria-live="polite"></p>
+    <section class="token">
+      <div class="coin">M</div><div><h2>Example Token <span class="muted">EXM</span></h2><p>Solana · Sample asset</p></div>
+      <div class="price">$0.00482<div class="positive">+12.45% (24h)</div></div>
+    </section>
+    <section class="grid">
+      <div class="stat"><small>Market cap</small><strong>$4.82M</strong></div>
+      <div class="stat"><small>Liquidity</small><strong>$382K</strong></div>
+      <div class="stat"><small>24h volume</small><strong>$916K</strong></div>
+      <div class="stat"><small>Holders</small><strong>2,481</strong></div>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><h3>Price chart</h3><div class="tabs"><button class="active" type="button">1H</button><button type="button">24H</button><button type="button">7D</button></div></div>
+      <svg class="chart" viewBox="0 0 700 170" preserveAspectRatio="none" role="img" aria-label="Illustrative rising token price chart">
+        <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#48d6a0" stop-opacity=".25"/><stop offset="1" stop-color="#48d6a0" stop-opacity="0"/></linearGradient></defs>
+        <path class="area" d="M0 135 L45 122 90 128 135 95 180 108 225 82 270 98 315 63 360 76 405 52 450 67 495 35 540 49 585 25 630 40 700 12 V170 H0Z"/>
+        <path d="M0 135 L45 122 90 128 135 95 180 108 225 82 270 98 315 63 360 76 405 52 450 67 495 35 540 49 585 25 630 40 700 12"/>
+      </svg>
+      <div class="muted">Illustrative chart — not connected to market prices.</div>
+    </section>
+    <section class="grid">
+      <div class="panel" style="grid-column:span 2;margin:0"><div class="panelhead"><h3>Buy / Sell volume</h3><span class="muted">24 hours</span></div><div class="barrow"><span>Buy volume</span><b class="positive">$612K</b></div><div class="bar"><i style="width:67%"></i></div><div class="barrow"><span>Sell volume</span><b style="color:var(--red)">$304K</b></div><div class="bar sell"><i style="width:33%"></i></div></div>
+      <div class="panel" style="grid-column:span 2;margin:0"><div class="panelhead"><h3>Holder overview</h3><span class="muted">Sample</span></div><div class="barrow"><span>Top 10 holders</span><b>18.6%</b></div><div class="bar"><i style="width:18.6%"></i></div><div class="barrow"><span>Other holders</span><b>81.4%</b></div><div class="bar"><i style="width:81.4%"></i></div></div>
+    </section>
+    <footer class="footer">Independent portfolio project inspired by crypto analytics dashboards. Not affiliated with Mani Markets. All displayed figures are fictional demo data.</footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tabs button').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById('notice').textContent = 'Chart range buttons are visual demo controls only.';
+    }));
+  </script>
+</body>
+</html>
